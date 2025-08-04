@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शैक्षिक मनोविज्ञान अध्ययन नोट्स</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f5f2;
+            color: #333;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 600;
+        }
+        
+        .note-card {
+            border-left: 4px solid #3b82f6;
+            background-color: #eff6ff;
+        }
+        
+        .definition-card {
+            border-left: 4px solid #10b981;
+            background-color: #ecfdf5;
+        }
+        
+        .theory-card {
+            border-left: 4px solid #8b5cf6;
+            background-color: #f5f3ff;
+        }
+        
+        .highlight {
+            background-color: #fef3c7;
+            padding: 0 3px;
+            border-radius: 2px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab {
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid #3b82f6;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .expanded .collapsible-content {
+            max-height: 2000px;
+        }
+        
+        .rotate-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .expanded .rotate-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-800 mb-2">शैक्षिक मनोविज्ञान</h1>
+            <p class="text-lg text-gray-600">विस्तृत अध्ययन नोट्स</p>
+        </header>
+        
+        <!-- Table of Contents -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-xl font-bold mb-4 text-indigo-700">त्वरित नेविगेशन</h2>
+            <div class="flex flex-wrap gap-2">
+                <a href="#course-aims" class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full hover:bg-indigo-200 transition">पाठ्यक्रम के उद्देश्य</a>
+                <a href="#unit-1" class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full hover:bg-indigo-200 transition">इकाई 1</a>
+                <a href="#unit-2" class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full hover:bg-indigo-200 transition">इकाई 2</a>
+            </div>
+        </div>
+        
+        <!-- Course Aims Section -->
+        <section id="course-aims" class="mb-12">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-2xl font-bold text-white mb-4">पाठ्यक्रम के उद्देश्य</h2>
+                <div class="bg-white bg-opacity-90 rounded-lg p-5">
+                    <ul class="list-disc pl-5 space-y-3">
+                        <li>अपने स्वयं के अनुभव से बने सीखने और शिक्षण के विचारों पर चिंतन और आलोचना करने में सक्षम होना, और उनसे आगे बढ़ना</li>
+                        <li>मनोविज्ञान और संज्ञानात्मक विज्ञान के भीतर वर्तमान में अवधारणाबद्ध सीखने के सिद्धांतों को समझना</li>
+                        <li>उन सिद्धांतों के साथ आलोचनात्मक रूप से जुड़ना जो सीखने को व्यवहारिक और परीक्षण योग्य घटकों तक सीमित करते हैं</li>
+                        <li>ज्ञान के निर्माण के रूप में सीखने की अवधारणा के साथ सैद्धांतिक रूप से और अवलोकन के माध्यम से जुड़ना</li>
+                        <li>स्कूल में सीखने और स्कूल के बाहर सीखने के बीच अंतर और संबंधों की जांच करना</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Unit 1 Section -->
+        <section id="unit-1" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="bg-indigo-700 p-4">
+                    <h2 class="text-2xl font-bold text-white">इकाई 1: शैक्षिक मनोविज्ञान और शिक्षण-अधिगम प्रक्रिया</h2>
+                </div>
+                
+                <!-- Tabs Navigation -->
+                <div class="flex border-b overflow-x-auto">
+                    <button class="tab active px-4 py-3 flex-1 text-center whitespace-nowrap" onclick="switchTab(event, 'concept-scope')">
+                        अवधारणा और क्षेत्र
+                    </button>
+                    <button class="tab px-4 py-3 flex-1 text-center whitespace-nowrap" onclick="switchTab(event, 'teaching-learning')">
+                        शिक्षण और अधिगम
+                    </button>
+                    <button class="tab px-4 py-3 flex-1 text-center whitespace-nowrap" onclick="switchTab(event, 'variables')">
+                        शिक्षण चर
+                    </button>
+                    <button class="tab px-4 py-3 flex-1 text-center whitespace-nowrap" onclick="switchTab(event, 'role')">
+                        शिक्षा में भूमिका
+                    </button>
+                </div>
+                
+                <!-- Tab Contents -->
+                <div class="p-6">
+                    <!-- Concept & Scope Tab -->
+                    <div id="concept-scope" class="tab-content active">
+                        <h3 class="text-xl font-bold mb-4 text-indigo-700">शैक्षिक मनोविज्ञान: अवधारणा और क्षेत्र</h3>
+                        
+                        <div class="definition-card p-4 rounded mb-6">
+                            <h4 class="font-bold mb-2">परिभाषा</h4>
+                            <p>शैक्षिक मनोविज्ञान मनोविज्ञान की वह शाखा है जो मानव अधिगम के वैज्ञानिक अध्ययन से संबंधित है। यह अध्ययन करता है कि लोग कैसे सीखते हैं और शैक्षिक प्रक्रियाओं को कैसे बेहतर बनाया जा सकता है।</p>
+                        </div>
+                        
+                        <h4 class="font-bold mb-2 text-indigo-600">शैक्षिक मनोविज्ञान का क्षेत्र</h4>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>मानव विकास का अध्ययन (संज्ञानात्मक, सामाजिक, भावनात्मक, नैतिक)</li>
+                            <li>सीखने में व्यक्तिगत अंतर को समझना</li>
+                            <li>अधिगम सिद्धांत और उनके अनुप्रयोग</li>
+                            <li>प्रेरणा और सीखने पर इसका प्रभाव</li>
+                            <li>मूल्यांकन और आकलन तकनीक</li>
+                            <li>कक्षा प्रबंधन रणनीतियाँ</li>
+                            <li>विविध शिक्षार्थियों के लिए शैक्षिक हस्तक्षेप</li>
+                            <li>शिक्षा में प्रौद्योगिकी एकीकरण</li>
+                        </ul>
+                        
+                        <div class="note-card p-4 rounded">
+                            <h4 class="font-bold mb-2">महत्वपूर्ण बिंदु</h4>
+                            <p>शैक्षिक मनोविज्ञान मनोविज्ञान से सैद्धांतिक ज्ञान को शैक्षिक सेटिंग्स में व्यावहारिक अनुप्रयोगों के साथ जोड़ता है, जिससे यह एक वैज्ञानिक और अनुप्रयुक्त दोनों विषय बन जाता है।</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Teaching & Learning Tab -->
+                    <div id="teaching-learning" class="tab-content">
+                        <h3 class="text-xl font-bold mb-4 text-indigo-700">शिक्षण और अधिगम की अवधारणाएँ</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div class="definition-card p-4 rounded">
+                                <h4 class="font-bold mb-2">शिक्षण</h4>
+                                <p>शिक्षण एक सुविचारित और नियोजित गतिविधि है जिसका उद्देश्य सीखने की सुविधा प्रदान करना है। इसमें ऐसी स्थितियों का निर्माण शामिल है जो छात्रों को सामग्री के साथ जुड़ने, कौशल विकसित करने और समझ निर्मित करने में सक्षम बनाती हैं।</p>
+                                <p class="mt-2"><span class="highlight">प्रमुख पहलू:</span> निर्देश, मार्गदर्शन, सुविधा, मूल्यांकन और प्रतिक्रिया।</p>
+                            </div>
+                            
+                            <div class="definition-card p-4 rounded">
+                                <h4 class="font-bold mb-2">अधिगम</h4>
+                                <p>अधिगम नए ज्ञान, व्यवहारों, कौशलों, मूल्यों या प्राथमिकताओं को प्राप्त करने की प्रक्रिया है। इसमें संज्ञानात्मक, भावनात्मक और पर्यावरणीय प्रभाव शामिल हैं जो अपेक्षाकृत स्थायी परिवर्तन लाते हैं।</p>
+                                <p class="mt-2"><span class="highlight">प्रमुख पहलू:</span> ज्ञान अधिग्रहण, कौशल विकास, दृष्टिकोण निर्माण और व्यवहार परिवर्तन।</p>
+                            </div>
+                        </div>
+                        
+                        <h4 class="font-bold mb-2 text-indigo-600">शिक्षण और अधिगम के बीच संबंध</h4>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>शिक्षण का उद्देश्य अधिगम की सुविधा प्रदान करना है, लेकिन यह इसकी गारंटी नहीं देता</li>
+                            <li>प्रभावी शिक्षण इस बात पर विचार करता है कि छात्र कैसे सीखते हैं</li>
+                            <li>अधिगम औपचारिक शिक्षण के बिना भी हो सकता है (अनौपचारिक/आकस्मिक अधिगम)</li>
+                            <li>शिक्षण-अधिगम प्रक्रिया परस्पर क्रियात्मक और पारस्परिक है</li>
+                            <li>मूल्यांकन शिक्षण प्रभावशीलता और अधिगम परिणामों दोनों पर प्रतिक्रिया प्रदान करता है</li>
+                        </ul>
+                        
+                        <div class="theory-card p-4 rounded">
+                            <h4 class="font-bold mb-2">आधुनिक दृष्टिकोण</h4>
+                            <p>समकालीन दृष्टिकोण इस बात पर जोर देते हैं कि शिक्षण शिक्षक-केंद्रित होने के बजाय शिक्षार्थी-केंद्रित होना चाहिए, जिसमें निष्क्रिय ज्ञान संचरण के बजाय सक्रिय ज्ञान निर्माण की सुविधा पर ध्यान केंद्रित किया जाता है।</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Variables Tab -->
+                    <div id="variables" class="tab-content">
+                        <h3 class="text-xl font-bold mb-4 text-indigo-700">शिक्षण प्रक्रिया में चर</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-2 text-indigo-600">1. अधिगम कार्य (निर्देशात्मक उद्देश्य)</h4>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>परिभाषा:</strong> निर्देश के बाद छात्रों को क्या जानना चाहिए या क्या करने में सक्षम होना चाहिए, इसके विशिष्ट कथन</li>
+                                <li><strong>घटक:</strong> व्यवहार, स्थिति और मानदंड</li>
+                                <li><strong>वर्गीकरण:</strong> ब्लूम का वर्गीकरण (संज्ञानात्मक, भावात्मक, मनोशारीरिक क्षेत्र)</li>
+                                <li><strong>महत्व:</strong> निर्देश, मूल्यांकन और आकलन का मार्गदर्शन करता है</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-2 text-indigo-600">2. शिक्षार्थी व्यवहार (प्रवेश व्यवहार)</h4>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>पूर्व ज्ञान:</strong> मौजूदा समझ जो नए अधिगम को प्रभावित करती है</li>
+                                <li><strong>संज्ञानात्मक क्षमताएँ:</strong> सूचना प्रसंस्करण क्षमता, स्मृति, ध्यान</li>
+                                <li><strong>अधिगम शैलियाँ:</strong> सूचना को समझने और प्रसंस्करण करने के पसंदीदा तरीके</li>
+                                <li><strong>प्रेरणा:</strong> सहभागिता को प्रभावित करने वाले आंतरिक और बाहरी कारक</li>
+                                <li><strong>सामाजिक-भावनात्मक कारक:</strong> आत्म-प्रभावकारिता, चिंता, अधिगम के प्रति दृष्टिकोण</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-2 text-indigo-600">3. शिक्षक व्यवहार</h4>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>योग्यता:</strong> विषय ज्ञान, शिक्षाशास्त्रीय ज्ञान, तकनीकी ज्ञान</li>
+                                <li><strong>अपेक्षाएँ:</strong> छात्र क्षमताओं के बारे में शिक्षक की मान्यताएँ (पिगमेलियन प्रभाव)</li>
+                                <li><strong>व्यक्तित्व:</strong> गुण जो कक्षा के माहौल और छात्र संबंधों को प्रभावित करते हैं</li>
+                                <li><strong>शिक्षण शैली:</strong> सत्तावादी, लोकतांत्रिक, अहस्तक्षेपी दृष्टिकोण</li>
+                                <li><strong>निर्देशात्मक रणनीतियाँ:</strong> अधिगम की सुविधा के लिए उपयोग की जाने वाली विधियाँ और तकनीकें</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="note-card p-4 rounded">
+                            <h4 class="font-bold mb-2">चरों की परस्पर क्रिया</h4>
+                            <p>शिक्षण की प्रभावशीलता इन चरों के बीच जटिल अंतःक्रिया पर निर्भर करती है। इष्टतम अधिगम तब होता है जब निर्देशात्मक उद्देश्यों, शिक्षार्थी विशेषताओं और शिक्षक व्यवहारों के बीच संरेखण होता है।</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Role Tab -->
+                    <div id="role" class="tab-content">
+                        <h3 class="text-xl font-bold mb-4 text-indigo-700">शिक्षण-अधिगम प्रक्रिया में शैक्षिक मनोविज्ञान की भूमिका</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div class="theory-card p-4 rounded">
+                                <h4 class="font-bold mb-2">शिक्षार्थियों को समझना</h4>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>संज्ञानात्मक, सामाजिक और भावनात्मक विकास की व्याख्या करता है</li>
+                                    <li>व्यक्तिगत अंतर और अधिगम शैलियों की पहचान करता है</li>
+                                    <li>प्रेरणा और सहभागिता में अंतर्दृष्टि प्रदान करता है</li>
+                                    <li>अधिगम कठिनाइयों और विशिष्टताओं को समझने में मदद करता है</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="theory-card p-4 rounded">
+                                <h4 class="font-bold mb-2">शिक्षण में सुधार</h4>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>निर्देशात्मक डिजाइन और रणनीतियों को सूचित करता है</li>
+                                    <li>कक्षा प्रबंधन तकनीकों का मार्गदर्शन करता है</li>
+                                    <li>विभेदित निर्देश का समर्थन करता है</li>
+                                    <li>शिक्षक-छात्र संबंधों को बढ़ाता है</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div class="theory-card p-4 rounded">
+                                <h4 class="font-bold mb-2">मूल्यांकन और आकलन</h4>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>वैध और विश्वसनीय मूल्यांकन के लिए सिद्धांत प्रदान करता है</li>
+                                    <li>रचनात्मक और योगात्मक मूल्यांकन का मार्गदर्शन करता है</li>
+                                    <li>परीक्षा परिणामों की सार्थक व्याख्या में मदद करता है</li>
+                                    <li>अधिगम बढ़ाने के लिए प्रतिक्रिया रणनीतियों को सूचित करता है</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="theory-card p-4 rounded">
+                                <h4 class="font-bold mb-2">शैक्षिक हस्तक्षेप</h4>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>साक्ष्य-आधारित हस्तक्षेप विकसित करता है</li>
+                                    <li>अधिगम और व्यवहार संबंधी चुनौतियों का समाधान करता है</li>
+                                    <li>समावेशी शिक्षा प्रथाओं का समर्थन करता है</li>
+                                    <li>शैक्षिक प्रौद्योगिकी अनुप्रयोगों को बढ़ाता है</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="note-card p-4 rounded">
+                            <h4 class="font-bold mb-2">व्यावहारिक अनुप्रयोग</h4>
+                            <p>शैक्षिक मनोविज्ञान शिक्षकों को अनुसंधान-आधारित ज्ञान और उपकरण प्रदान करता है:</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-2">
+                                <li>प्रभावी अधिगम वातावरण बनाने के लिए</li>
+                                <li>विशिष्ट संदर्भों के लिए उपयुक्त शिक्षण विधियों का चयन करने के लिए</li>
+                                <li>विविध अधिगम आवश्यकताओं को संबोधित करने के लिए</li>
+                                <li>सकारात्मक सामाजिक-भावनात्मक विकास को बढ़ावा देने के लिए</li>
+                                <li>चिंतनशील अभ्यास और निरंतर सुधार में संलग्न होने के लिए</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Unit 2 Section -->
+        <section id="unit-2" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="bg-indigo-700 p-4">
+                    <h2 class="text-2xl font-bold text-white">इकाई 2: अधिगम के दृष्टिकोण</h2>
+                </div>
+                
+                <div class="p-6">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold mb-4 text-indigo-700">अधिगम का परिचय</h3>
+                        
+                        <div class="definition-card p-4 rounded mb-4">
+                            <h4 class="font-bold mb-2">अधिगम की अवधारणा</h4>
+                            <p>अधिगम व्यवहार या ज्ञान में अपेक्षाकृत स्थायी परिवर्तन है जो अनुभव या अभ्यास से उत्पन्न होता है। इसमें ज्ञान, कौशल, रणनीतियों, विश्वासों, दृष्टिकोणों और व्यवहारों को प्राप्त करना और संशोधित करना शामिल है।</p>
+                        </div>
+                        
+                        <h4 class="font-bold mb-2 text-indigo-600">अधिगम का महत्व</h4>
+                        <ul class="list-disc pl-5 space-y-2 mb-4">
+                            <li><strong>व्यक्तिगत विकास:</strong> व्यक्तिगत वृद्धि और अनुकूलन को सक्षम बनाता है</li>
+                            <li><strong>सामाजिक कार्य:</strong> सांस्कृतिक संचरण और समाजीकरण की सुविधा प्रदान करता है</li>
+                            <li><strong>आर्थिक प्रगति:</strong> मानव पूंजी और कार्यबल कौशल विकसित करता है</li>
+                            <li><strong>समस्या-समाधान:</strong> चुनौतियों का समाधान करने की क्षमता बढ़ाता है</li>
+                            <li><strong>नवाचार:</strong> रचनात्मकता और प्रगति को प्रेरित करता है</li>
+                        </ul>
+                        
+                        <div class="note-card p-4 rounded">
+                            <h4 class="font-bold mb-2">अधिगम की विशेषताएँ</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>अधिगम एक प्रक्रिया है, केवल एक परिणाम नहीं</li>
+                                <li>अधिगम में परिवर्तन शामिल है (संज्ञानात्मक, व्यवहारिक या भावात्मक)</li>
+                                <li>अधिगम अपेक्षाकृत स्थायी है (अस्थायी परिवर्तनों से अलग)</li>
+                                <li>अधिगम अनुभव या अभ्यास के माध्यम से होता है (केवल परिपक्वता से नहीं)</li>
+                                <li>अधिगम सचेत या अचेतन हो सकता है</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Collapsible Sections for Learning Approaches -->
+                    <div class="space-y-4">
+                        <!-- Behavioral Approach -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button class="collapsible-header w-full bg-gray-100 px-4 py-3 text-left font-bold flex justify-between items-center" onclick="toggleCollapsible(this)">
+                                <span>1. अधिगम के व्यवहारवादी दृष्टिकोण</span>
+                                <svg class="rotate-icon w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="collapsible-content px-4 pb-4">
+                                <div class="pt-4">
+                                    <h4 class="font-bold mb-2 text-indigo-600">प्रयास और त्रुटि अधिगम (थॉर्नडाइक)</h4>
+                                    <ul class="list-disc pl-5 space-y-1 mb-4">
+                                        <li><strong>मुख्य अवधारणा:</strong> अधिगम यादृच्छिक प्रयासों के माध्यम से होता है जब तक सफलता प्राप्त नहीं हो जाती</li>
+                                        <li><strong>नियम:</strong> प्रभाव का नियम, अभ्यास का नियम, तत्परता का नियम</li>
+                                        <li><strong>शैक्षिक निहितार्थ:</strong> सुदृढीकरण, अभ्यास और शिक्षार्थी की तत्परता</li>
+                                    </ul>
+                                    
+                                    <h4 class="font-bold mb-2 text-indigo-600">शास्त्रीय अनुबंधन (पावलोव)</h4>
+                                    <ul class="list-disc pl-5 space-y-1 mb-4">
+                                        <li><strong>मुख्य अवधारणा:</strong> युग्मन के माध्यम से उद्दीपन और प्रतिक्रिया के बीच संबंध</li>
+                                        <li><strong>घटक:</strong> अनानुबंधित उद्दीपन/प्रतिक्रिया, अनुबंधित उद्दीपन/प्रतिक्रिया</li>
+                                        <li><strong>प्रक्रियाएँ:</strong> अधिग्रहण, विलोपन, सामान्यीकरण, विभेदन</li>
+                                        <li><strong>शैक्षिक निहितार्थ:</strong> अधिगम वातावरण के प्रति भावनात्मक प्रतिक्रियाएँ, परीक्षा चिंता</li>
+                                    </ul>
+                                    
+                                    <h4 class="font-bold mb-2 text-indigo-600">क्रियाप्रसूत अनुबंधन (स्किनर)</h4>
+                                    <ul class="list-disc pl-5 space-y-1 mb-4">
+                                        <li><strong>मुख्य अवधारणा:</strong> व्यवहार अपने परिणामों द्वारा नियंत्रित होता है</li>
+                                        <li><strong>सुदृढीकरण:</strong> सकारात्मक और नकारात्मक सुदृढीकरण व्यवहार को बढ़ाते हैं</li>
+                                        <li><strong>दंड:</strong> सकारात्मक और नकारात्मक दंड व्यवहार को कम करते हैं</li>
+                                        <li><strong>सुदृढीकरण अनुसूचियाँ:</strong> निरंतर, अंतराल, अनुपात</li>
+                                        <li><strong>शैक्षिक निहितार्थ:</strong> व्यवहार प्रबंधन, प्रोग्राम्ड निर्देश, टोकन अर्थव्यवस्था</li>
+                                    </ul>
+                                    
+                                    <h4 class="font-bold mb-2 text-indigo-600">सामाजिक अधिगम सिद्धांत (बंडुरा)</h4>
+                                    <ul class="list-disc pl-5 space-y-1 mb-4">
+                                        <li><strong>मुख्य अवधारणा:</strong> अधिगम अवलोकन और मॉडलिंग के माध्यम से होता है</li>
+                                        <li><strong>प्रक्रियाएँ:</strong> ध्यान, प्रतिधारण, पुनरुत्पादन, प्रेरणा</li>
+                                        <li><strong>आत्म-प्रभावकारिता:</strong> सफल होने की अपनी क्षमता के बारे में विश्वास</li>
+                                        <li><strong>शैक्षिक निहितार्थ:</strong> रोल मॉडलिंग, परोक्ष अधिगम, आत्म-नियमन</li>
+                                    </ul>
+                                    
+                                    <div class="theory-card p-4 rounded">
+                                        <h4 class="font-bold mb-2">व्यवहारवादी दृष्टिकोणों का आलोचनात्मक विश्लेषण</h4>
+                                        <p><strong>शक्तियाँ:</strong> अनुभवजन्य रूप से परीक्षित, स्पष्ट अनुप्रयोग, कौशल अधिग्रहण और व्यवहार संशोधन के लिए प्रभावी</p>
+                                        <p class="mt-2"><strong>सीमाएँ:</strong> जटिल अधिगम को अतिसरलीकृत करता है, संज्ञानात्मक प्रक्रियाओं की उपेक्षा करता है, बाहरी नियंत्रण पर अधिक जोर देता है, आंतरिक प्रेरणा को कम कर सकता है</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cognitive Approach -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button class="collapsible-header w-full bg-gray-100 px-4 py-3 text-left font-bold flex justify-between items-center" onclick="toggleCollapsible(this)">
+                                <span>2. अधिगम के संज्ञानात्मक दृष्टिकोण</span>
+                                <svg class="rotate-icon w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="collapsible-content px-4 pb-4">
+                                <div class="pt-4">
+                                    <h4 class="font-bold mb-2 text-indigo-600">अंतर्दृष्टिपूर्ण अधिगम (गेस्टाल्ट मनोविज्ञान)</h4>
+                                    <ul class="list-disc pl-5 space-y-1 mb-4">
+                                        <li><strong>मुख्य अवधारणा:</strong> अधिगम अचानक समझ ("आहा" क्षण) के माध्यम से होता है</li>
+                                        <li><strong>सिद्धांत:</strong> पूर्णता, संगठन, अवधारणा</li>
+                                        <li><strong>कोहलर के प्रयोग:</strong> चिंपांजियों में समस्या-समाधान</li>
+                                        <li><strong>शैक्षिक निहितार्थ:</strong> समस्या-आधारित अधिगम, पैटर्न पहचान, सार्थक संदर्भ</li>
+                                    </ul>
+                                    
+                                    <h4 class="font-bold mb-2 text-indigo-600">सूचना प्रसंस्करण मॉडल</h4>
+                                    <ul class="list-disc pl-5 space-y-1 mb-4">
+                                        <li><strong>मुख्य अवधारणा:</strong> सूचना के अधिग्रहण, भंडारण और पुनर्प्राप्ति के रूप में अधिगम</li>
+                                        <li><strong>घटक:</strong> संवेदी स्मृति, कार्यशील स्मृति, दीर्घकालिक स्मृति</li>
+                                        <li><strong>प्रक्रियाएँ:</strong> ध्यान, एन्कोडिंग, भंडारण, पुनर्प्राप्ति</li>
+                                        <li><strong>रणनीतियाँ:</strong> पुनरावृत्ति, संगठन, विस्तार, मेटाकॉग्निशन</li>
+                                        <li><strong>शैक्षिक निहितार्थ:</strong> जानकारी का चंकिंग, स्मृति सहायक, अंतराल अभ्यास, संज्ञानात्मक भार सिद्धांत</li>
+                                    </ul>
+                                    
+                                    <div class="theory-card p-4 rounded">
+                                        <h4 class="font-bold mb-2">संज्ञानात्मक दृष्टिकोणों का आलोचनात्मक विश्लेषण</h4>
+                                        <p><strong>शक्तियाँ:</strong> मानसिक प्रक्रियाओं को स्वीकार करता है, जटिल अधिगम की व्याख्या करता है, सार्थक समझ पर जोर देता है, रणनीतिक शिक्षण का समर्थन करता है</p>
+                                        <p class="mt-2"><strong>सीमाएँ:</strong> सामाजिक और भावनात्मक कारकों को कम महत्व दे सकता है, कंप्यूटर रूपक की सीमाएँ हैं, प्रसंस्करण में व्यक्तिगत अंतर जटिल हैं</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Constructivist Approach -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button class="collapsible-header w-full bg-gray-100 px-4 py-3 text-left font-bold flex justify-between items-center" onclick="toggleCollapsible(this)">
+                                <span>3. अधिगम के रचनावादी दृष्टिकोण</span>
+                                <svg class="rotate-icon w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="collapsible-content px-4 pb-4">
+                                <div class="pt-4">
+                                    <div class="definition-card p-4 rounded mb-4">
+                                        <h4 class="font-bold mb-2">रचनावाद की अवधारणा</h4>
+                                        <p>रचनावाद अधिगम को एक सक्रिय प्रक्रिया के रूप में देखता है जहां शिक्षार्थी अपने अनुभवों और पर्यावरण के साथ बातचीत के आधार पर ज्ञान का निर्माण करते हैं। ज्ञान निष्क्रिय रूप से प्राप्त नहीं किया जाता बल्कि शिक्षार्थी द्वारा सक्रिय रूप से निर्मित किया जाता है।</p>
+                                    </div>
+                                    
+                                    <h4 class="font-bold mb-2 text-indigo-600">प्रमुख रचनावादी सिद्धांतकार</h4>
+                                    
+                                    <div class="mb-4">
+                                        <h5 class="font-bold">लेव वाइगोत्स्की (सामाजिक रचनावाद)</h5>
+                                        <ul class="list-disc pl-5 space-y-1 mb-2">
+                                            <li><strong>निकटस्थ विकास क्षेत्र (ZPD):</strong> शिक्षार्थी स्वतंत्र रूप से और सहायता के साथ क्या कर सकता है, इसके बीच का अंतर</li>
+                                            <li><strong>स्कैफोल्डिंग:</strong> शिक्षार्थियों की प्रगति में मदद के लिए प्रदान किया गया अस्थायी समर्थन</li>
+                                            <li><strong>सामाजिक अंतःक्रिया:</strong> भाषा और संस्कृति द्वारा मध्यस्थता वाली सामाजिक प्रक्रिया के रूप में अधिगम</li>
+                                            <li><strong>शैक्षिक निहितार्थ:</strong> सहयोगात्मक अधिगम, निर्देशित भागीदारी, सांस्कृतिक प्रासंगिकता</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h5 class="font-bold">जेरोम ब्रूनर</h5>
+                                        <ul class="list-disc pl-5 space-y-1 mb-2">
+                                            <li><strong>खोज अधिगम:</strong> छात्र सक्रिय अन्वेषण के माध्यम से सिद्धांतों की खोज करते हैं</li>
+                                            <li><strong>स्पाइरल पाठ्यक्रम:</strong> बढ़ती जटिलता के स्तरों पर अवधारणाओं का पुनरावलोकन</li>
+                                            <li><strong>प्रतिनिधित्व के तरीके:</strong> क्रियात्मक, प्रतीकात्मक और सांकेतिक</li>
+                                            <li><strong>शैक्षिक निहितार्थ:</strong> जांच-आधारित अधिगम, अवधारणात्मक स्कैफोल्डिंग</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h5 class="font-bold">जीन पियाजे (संज्ञानात्मक रचनावाद)</h5>
+                                        <ul class="list-disc pl-5 space-y-1 mb-2">
+                                            <li><strong>संज्ञानात्मक विकास चरण:</strong> संवेदी-गामक, पूर्व-संक्रियात्मक, मूर्त संक्रियात्मक, औपचारिक संक्रियात्मक</li>
+                                            <li><strong>अनुकूलन प्रक्रियाएँ:</strong> आत्मसातकरण और समायोजन</li>
+                                            <li><strong>स्कीमा विकास:</strong> समझने के लिए मानसिक ढांचे</li>
+                                            <li><strong>शैक्षिक निहितार्थ:</strong> विकासात्मक रूप से उपयुक्त अभ्यास, व्यावहारिक अधिगम</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <h4 class="font-bold mb-2 text-indigo-600">रचनावादी अधिगम अनुभवों की योजना और विकास</h4>
+                                    <ul class="list-disc pl-5 space-y-1 mb-4">
+                                        <li><strong>प्रामाणिक कार्य:</strong> वास्तविक दुनिया की, सार्थक समस्याएँ और परियोजनाएँ</li>
+                                        <li><strong>सक्रिय सहभागिता:</strong> व्यावहारिक, मानसिक गतिविधियाँ</li>
+                                        <li><strong>पूर्व ज्ञान:</strong> मौजूदा समझ पर निर्माण</li>
+                                        <li><strong>बहु दृष्टिकोण:</strong> विविध दृष्टिकोणों को प्रोत्साहित करना</li>
+                                        <li><strong>सहयोगात्मक अधिगम:</strong> अर्थ का सामाजिक समझौता</li>
+                                        <li><strong>चिंतनशील अभ्यास:</strong> मेटाकॉग्निशन और स्व-मूल्यांकन</li>
+                                        <li><strong>शिक्षक सुविधादाता के रूप में:</strong> अधिगम को निर्देशित करने के बजाय मार्गदर्शन करना</li>
+                                    </ul>
+                                    
+                                    <div class="theory-card p-4 rounded">
+                                        <h4 class="font-bold mb-2">रचनावादी दृष्टिकोणों का आलोचनात्मक विश्लेषण</h4>
+                                        <p><strong>शक्तियाँ:</strong> गहरी समझ को बढ़ावा देता है, आलोचनात्मक सोच विकसित करता है, छात्र एजेंसी का सम्मान करता है, अधिगम को संदर्भित करता है</p>
+                                        <p class="mt-2"><strong>सीमाएँ:</strong> समय-गहन, बड़े पैमाने पर लागू करना चुनौतीपूर्ण, सभी प्रकार के अधिगम के लिए कुशल नहीं हो सकता, मूल्यांकन जटिलता</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comparison of Approaches -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button class="collapsible-header w-full bg-gray-100 px-4 py-3 text-left font-bold flex justify-between items-center" onclick="toggleCollapsible(this)">
+                                <span>4. अधिगम दृष्टिकोणों की तुलना</span>
+                                <svg class="rotate-icon w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="collapsible-content px-4 pb-4">
+                                <div class="pt-4 overflow-x-auto">
+                                    <table class="min-w-full border-collapse border border-gray-300">
+                                        <thead>
+                                            <tr class="bg-indigo-100">
+                                                <th class="border border-gray-300 px-4 py-2">पहलू</th>
+                                                <th class="border border-gray-300 px-4 py-2">व्यवहारवादी</th>
+                                                <th class="border border-gray-300 px-4 py-2">संज्ञानात्मक</th>
+                                                <th class="border border-gray-300 px-4 py-2">रचनावादी</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-bold">अधिगम का दृष्टिकोण</td>
+                                                <td class="border border-gray-300 px-4 py-2">प्रेक्षणीय व्यवहार में परिवर्तन</td>
+                                                <td class="border border-gray-300 px-4 py-2">सूचना प्रसंस्करण और मानसिक प्रतिनिधित्व</td>
+                                                <td class="border border-gray-300 px-4 py-2">ज्ञान का सक्रिय निर्माण</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-bold">शिक्षार्थी की भूमिका</td>
+                                                <td class="border border-gray-300 px-4 py-2">उद्दीपनों का निष्क्रिय प्राप्तकर्ता</td>
+                                                <td class="border border-gray-300 px-4 py-2">सूचना का सक्रिय प्रसंस्करणकर्ता</td>
+                                                <td class="border border-gray-300 px-4 py-2">अर्थ का सक्रिय निर्माता</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-bold">शिक्षक की भूमिका</td>
+                                                <td class="border border-gray-300 px-4 py-2">आकस्मिकताओं का व्यवस्थापक</td>
+                                                <td class="border border-gray-300 px-4 py-2">सूचना का संगठनकर्ता</td>
+                                                <td class="border border-gray-300 px-4 py-2">सुविधादाता और मार्गदर्शक</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-bold">फोकस</td>
+                                                <td class="border border-gray-300 px-4 py-2">बाहरी वातावरण</td>
+                                                <td class="border border-gray-300 px-4 py-2">आंतरिक मानसिक प्रक्रियाएँ</td>
+                                                <td class="border border-gray-300 px-4 py-2">व्यक्ति और वातावरण के बीच अंतःक्रिया</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-bold">प्रमुख रणनीतियाँ</td>
+                                                <td class="border border-gray-300 px-4 py-2">सुदृढीकरण, अभ्यास, प्रतिक्रिया</td>
+                                                <td class="border border-gray-300 px-4 py-2">स्मृति सहायक, संगठन, विस्तार</td>
+                                                <td class="border border-gray-300 px-4 py-2">जांच, सहयोग, प्रामाणिक कार्य</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-bold">मूल्यांकन</td>
+                                                <td class="border border-gray-300 px-4 py-2">प्रेक्षणीय परिणामों का वस्तुनिष्ठ मापन</td>
+                                                <td class="border border-gray-300 px-4 py-2">समझ और ज्ञान हस्तांतरण का परीक्षण</td>
+                                                <td class="border border-gray-300 px-4 py-2">प्रामाणिक मूल्यांकन, पोर्टफोलियो, परियोजनाएँ</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-bold">सर्वोत्तम उपयोग</td>
+                                                <td class="border border-gray-300 px-4 py-2">कौशल, प्रक्रियाएँ, आदत निर्माण</td>
+                                                <td class="border border-gray-300 px-4 py-2">अवधारणा अधिगम, समस्या-समाधान रणनीतियाँ</td>
+                                                <td class="border border-gray-300 px-4 py-2">जटिल समझ, आलोचनात्मक सोच</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <div class="note-card p-4 rounded mt-4">
+                                        <h4 class="font-bold mb-2">एकीकृत दृष्टिकोण</h4>
+                                        <p>आधुनिक शैक्षिक मनोविज्ञान यह मानता है कि विभिन्न अधिगम दृष्टिकोण विभिन्न अधिगम लक्ष्यों, संदर्भों और शिक्षार्थियों के लिए उपयुक्त हो सकते हैं। प्रभावी शिक्षण अक्सर कई सैद्धांतिक दृष्टिकोणों से प्रेरित होता है, विशिष्ट शैक्षिक आवश्यकताओं को पूरा करने के लिए रणनीतियों को अनुकूलित करता है।</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Summary Section -->
+        <section class="mb-12">
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-white mb-4">प्रमुख निष्कर्ष</h2>
+                <div class="bg-white bg-opacity-90 rounded-lg p-5">
+                    <ul class="list-disc pl-5 space-y-3">
+                        <li>शैक्षिक मनोविज्ञान सिद्धांत और अभ्यास को जोड़ता है, प्रभावी शिक्षण और अधिगम के लिए वैज्ञानिक आधार प्रदान करता है</li>
+                        <li>शिक्षण-अधिगम प्रक्रिया में निर्देशात्मक उद्देश्यों, शिक्षार्थी विशेषताओं और शिक्षक व्यवहारों के बीच जटिल अंतःक्रियाएँ शामिल हैं</li>
+                        <li>व्यवहारवादी दृष्टिकोण सुदृढीकरण और अनुबंधन के माध्यम से प्रेक्षणीय व्यवहार परिवर्तन पर केंद्रित हैं</li>
+                        <li>संज्ञानात्मक दृष्टिकोण मानसिक प्रक्रियाओं, सूचना प्रसंस्करण और ज्ञान संगठन पर जोर देते हैं</li>
+                        <li>रचनावादी दृष्टिकोण अधिगम को अनुभव और सामाजिक अंतःक्रिया के माध्यम से ज्ञान निर्माण की एक सक्रिय प्रक्रिया के रूप में देखते हैं</li>
+                        <li>प्रत्येक सैद्धांतिक दृष्टिकोण विभिन्न शैक्षिक संदर्भों के लिए मूल्यवान अंतर्दृष्टि और व्यावहारिक अनुप्रयोग प्रदान करता है</li>
+                        <li>प्रभावी शिक्षक इष्टतम अधिगम वातावरण बनाने के लिए कई दृष्टिकोणों से प्रेरणा लेते हैं</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // Tab switching functionality
+        function switchTab(event, tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Deactivate all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Activate the selected tab and content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Collapsible functionality
+        function toggleCollapsible(element) {
+            const parent = element.parentElement;
+            parent.classList.toggle('expanded');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969541594196e565',t:'MTc1NDIxODIzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
